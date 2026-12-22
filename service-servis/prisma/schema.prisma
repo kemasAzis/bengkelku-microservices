@@ -1,0 +1,19 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Servis {
+  id            Int      @id @default(autoincrement())
+  userId        Int
+  kendaraanId   Int
+  jadwalSlotId  Int
+  keluhan       String
+  statusProgres String   @default("MENUNGGU")
+  totalBiaya    Float    @default(0)
+  createdAt     DateTime @default(now())
+}

@@ -1,0 +1,18 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Kendaraan {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  platNomor String   @unique
+  merk      String
+  tipe      String
+  tahun     Int
+  createdAt DateTime @default(now())
+}

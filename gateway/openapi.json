@@ -1,0 +1,290 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/kendaraan": {
+      "get": {
+        "operationId": "BengkelController_getAllKendaraan",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Menampilkan semua data kendaraan",
+        "tags": [
+          "BengkelKu Gateway"
+        ]
+      },
+      "post": {
+        "operationId": "BengkelController_createKendaraan",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "example": {
+                  "platNomor": "DR 1234 AB",
+                  "merk": "Honda",
+                  "tipe": "Vario 160",
+                  "tahun": 2024
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Mendaftarkan kendaraan baru (Login required)",
+        "tags": [
+          "BengkelKu Gateway"
+        ]
+      }
+    },
+    "/jadwal": {
+      "get": {
+        "operationId": "BengkelController_getAllJadwal",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Melihat daftar slot jadwal servis",
+        "tags": [
+          "BengkelKu Gateway"
+        ]
+      },
+      "post": {
+        "operationId": "BengkelController_createJadwal",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "example": {
+                  "tanggal": "2026-12-15",
+                  "jamMulai": "09:00",
+                  "kuotaTersedia": 5,
+                  "status": "TERSEDIA"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Membuat slot jadwal servis baru (Khusus Admin)",
+        "tags": [
+          "BengkelKu Gateway"
+        ]
+      }
+    },
+    "/servis": {
+      "get": {
+        "operationId": "BengkelController_getAllServis",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Menampilkan semua transaksi servis",
+        "tags": [
+          "BengkelKu Gateway"
+        ]
+      },
+      "post": {
+        "operationId": "BengkelController_createServis",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "example": {
+                  "kendaraanId": 1,
+                  "jadwalSlotId": 1,
+                  "keluhan": "Ganti oli mesin dan cek rem depan"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Memesan slot servis kendaraan (Login required)",
+        "tags": [
+          "BengkelKu Gateway"
+        ]
+      }
+    },
+    "/servis/{id}": {
+      "patch": {
+        "operationId": "BengkelController_updateServis",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "example": {
+                  "statusProgres": "SELESAI",
+                  "totalBiaya": 175000
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update status progres & total biaya servis (Khusus Admin)",
+        "tags": [
+          "BengkelKu Gateway"
+        ]
+      }
+    },
+    "/servis/{id}/lengkap": {
+      "get": {
+        "operationId": "BengkelController_getServisLengkap",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Komposisi: Menggabungkan data Servis + Kendaraan + Jadwal",
+        "tags": [
+          "BengkelKu Gateway"
+        ]
+      }
+    },
+    "/auth/register": {
+      "post": {
+        "operationId": "AuthController_register",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "example": {
+                  "nama": "Budi Santoso",
+                  "email": "budi@bengkelku.id",
+                  "password": "password123",
+                  "role": "pelanggan"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Registrasi akun pelanggan atau admin bengkel",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "operationId": "AuthController_login",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "example": {
+                  "email": "budi@bengkelku.id",
+                  "password": "password123"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Login untuk mendapatkan token JWT",
+        "tags": [
+          "Auth"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "BengkelKu API Gateway",
+    "description": "API Microservices Pemesanan Slot & Pemantauan Progres Servis Kendaraan",
+    "version": "1.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http"
+      }
+    },
+    "schemas": {}
+  }
+}

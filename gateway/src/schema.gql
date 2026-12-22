@@ -1,0 +1,31 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type JadwalGql {
+  id: Int!
+  jamMulai: String!
+  status: String!
+  tanggal: String!
+}
+
+type KendaraanGql {
+  id: Int!
+  merk: String!
+  platNomor: String!
+  tahun: Int!
+  tipe: String!
+}
+
+type Query {
+  servisLengkap(id: Int!): ServisLengkapGql!
+}
+
+type ServisLengkapGql {
+  detailJadwal: JadwalGql
+  detailKendaraan: KendaraanGql
+  id: Int!
+  keluhan: String!
+  statusProgres: String!
+  totalBiaya: Float!
+}
