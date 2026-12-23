@@ -1,8 +1,5 @@
-# bengkelku-microservices
-Bengkelku (servis kendaraan) pelanggan memesan slot servis dan memantau progres pengerjaan
-
 # BengkelKu Microservices & API Gateway
-
+Bengkelku (servis kendaraan) pelanggan memesan slot servis dan memantau progres pengerjaan
 Backend API berbasis arsitektur **Microservices** menggunakan **NestJS**, **Prisma ORM**, **MariaDB**, **Swagger (OpenAPI)**, **GraphQL**, dan **Docker Compose** untuk studi kasus pemesanan slot dan pemantauan progres servis kendaraan (**BengkelKu**).
 
 ## 🏗️ Arsitektur Layanan
