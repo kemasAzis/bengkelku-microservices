@@ -1,6 +1,7 @@
 import {
   Controller, Get, Post, Patch, Delete, Param, Body,
   Inject, ParseIntPipe, UseGuards, Request, HttpException,
+  Version,
 } from '@nestjs/common';
 import { ClientProxy } from '@nestjs/microservices';
 import { ApiTags, ApiOperation, ApiBearerAuth, ApiBody } from '@nestjs/swagger';
@@ -116,4 +117,19 @@ export class BengkelController {
       detailJadwal: jadwal,
     };
   }
+
+
+// ================= SERVIS & KOMPOSISI V2 =================
+@Version('2')
+@Get('servis/:id/lengkap')
+@ApiOperation({ summary: 'Komposisi V2: Detail servis lengkap + format biaya & estimasi' })
+async getServisLengkapV2(@Param('id', ParseIntPipe) id: number) {
+  const dataV1 = await this.getServisLengkap(id);
+  return {
+    ...dataV1,
+    versiApi: 'v2',
+    totalBiayaFormatted: `Rp ${dataV1.totalBiaya.toLocaleString('id-ID')}`,
+    estimasiSelesai: `${dataV1.detailJadwal.tanggal} pukul 12:00 WITA`,
+  };
+}
 }

@@ -1,0 +1,58 @@
+services:
+  mariadb:
+    image: mariadb:11
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: bengkelku_db
+      MYSQL_USER: bengkelku_user
+      MYSQL_PASSWORD: bengkelku_pass
+    ports:
+      - "3308:3306"
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  service-kendaraan:
+    build: ./service-kendaraan
+    environment:
+      DATABASE_URL: mysql://root:root@mariadb:3306/bengkelku_db
+    depends_on:
+      mariadb:
+        condition: service_healthy
+
+  service-jadwal:
+    build: ./service-jadwal
+    environment:
+      DATABASE_URL: mysql://root:root@mariadb:3306/bengkelku_jadwal_db
+    depends_on:
+      mariadb:
+        condition: service_healthy
+
+  service-servis:
+    build: ./service-servis
+    environment:
+      DATABASE_URL: mysql://root:root@mariadb:3306/bengkelku_servis_db
+    depends_on:
+      mariadb:
+        condition: service_healthy
+
+  gateway:
+    build: ./gateway
+    ports:
+      - "3000:3000"
+    environment:
+      JWT_SECRET: rahasia_bengkelku_produksi
+      SERVICE_KENDARAAN_HOST: service-kendaraan
+      SERVICE_JADWAL_HOST: service-jadwal
+      SERVICE_SERVIS_HOST: service-servis
+    depends_on:
+      - service-kendaraan
+      - service-jadwal
+      - service-servis
+
+volumes:
+  mariadb_data:
